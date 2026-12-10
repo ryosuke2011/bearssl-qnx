@@ -70,6 +70,19 @@ patch = one reason, in `PATCHES.md`):
    clock; without this, certificate validation fails with
    `BR_ERR_X509_TIME_UNKNOWN` on valid certificates.
 
+## Architectures
+
+- **x86_64** — build and full runtime verification on a QNX 8.0 guest
+  (QEMU), see below.
+- **aarch64** — cross-builds cleanly with the same configuration approach
+  (`conf/QNXaarch64.mk`, `make CONF=QNXaarch64`; QNX aarch64 ELF).
+  Runtime verification on aarch64 needs a board startup/BSP, which the
+  free SDP does not ship for aarch64le (no `startup-*` binaries), so
+  aarch64 runtime results are not claimed.
+
+One-shot: `./build-qnx.sh [x86_64|aarch64]` clones upstream, checks out
+the pinned revision, installs the config and builds.
+
 ## Verification results
 
 | Check | Host (Linux x86_64) | QNX 8.0 guest (QEMU) |
