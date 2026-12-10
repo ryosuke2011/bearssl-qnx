@@ -1,0 +1,271 @@
+$ uname -a
+QNX qnxbear 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+$ ls -la /data/bearssl/build
+total 2958
+drwxr-xr-x  2 root root   4096 2026-12-10 10:00 .
+drwxr-xr-x  5 root root   4096 2026-12-10 09:47 ..
+-rwxrwx---  1 root root 432608 2026-12-10 09:47 brssl
+-rw-r--r--  1 root root    407 2026-12-10 10:00 capture-session.sh
+-rw-r--r--  1 root root    218 2026-12-10 09:57 run-tc.sh
+-rwxrwx---  1 root root 671112 2026-12-10 09:47 testcrypto
+-rwxrwx---  1 root root 317312 2026-12-10 09:47 testspeed
+-rwxrwx---  1 root root  85816 2026-12-10 09:47 testx509
+$ cd /data/bearssl/build && ./testx509
+base: OK
+noTA: OK
+anchorICA1: OK
+anchorICA2: OK
+directTrust: OK
+wrongName1: OK
+wrongName2: OK
+goodName1: OK
+goodName2: OK
+goodName3: OK
+wrongName3: OK
+wrongName4: OK
+ignoreName1: OK
+wildcard1: OK
+wildcard2: OK
+wildcard3: OK
+wildcard4: OK
+wildcard5: OK
+wildcard6: OK
+wildcard7: OK
+hashSHA256Only: OK
+hashSHA256Unsupported: OK
+hashSHA1: OK
+hashSHA224: OK
+hashSHA384: OK
+hashSHA512: OK
+hashMD5: OK
+trailingGarbage: OK
+badSignature1: OK
+badSignature2: OK
+ignoredSignature1: OK
+ignoredSignature2: OK
+rsa1016: OK
+rsa1017: OK
+rsa4096: OK
+date1: OK
+date2: OK
+date3: OK
+date4: OK
+notCA: OK
+secp256r1: OK
+secp384r1: OK
+secp521r1: OK
+secp256r1-sha1: OK
+secp256r1-sha224: OK
+secp256r1-sha256: OK
+secp256r1-sha384: OK
+secp256r1-sha512: OK
+certpol-noncrit: OK
+certpol-noqual: OK
+certpol-qualcps: OK
+certpol-qualother: OK
+Name extraction: OK
+Maximum data stack usage:    17
+Maximum return stack usage:  27
+testx509 exit code: 0
+$ sh /data/bearssl/demo/run-mtls-demo.sh
+== starting brssl server on port 8443 (client certificate required) ==
+== client WITH a valid certificate ==
+CLIENT_WITH_CERT_RC=0
+connecting to: ::1
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+new anchor name, length = 32
+   30 1e 31 1c 30 1a 06 03 55 04 03 0c 13 42 65 61
+   72 53 53 4c 2d 51 4e 58 20 44 65 6d 6f 20 43 41
+--- anchor DN list end ---
+supported: RSA signatures: SHA-1 SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-1 SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+SSL closed normally
+== client WITHOUT a certificate (must be rejected) ==
+CLIENT_NO_CERT_RC=1
+connecting to: ::1
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+socket broke...
+== server log ==
+Issuing CA key type: 2 (EC)
+binding to: ::
+bound.
+accepting connection from: ::1
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Client parameters:
+   Maximum version:      TLS 1.2
+   Compatible cipher suites:
+      ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+      ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+      ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+      ECDHE_RSA_WITH_AES_128_GCM_SHA256
+      ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+      ECDHE_RSA_WITH_AES_256_GCM_SHA384
+      ECDHE_ECDSA_WITH_AES_128_CCM
+      ECDHE_ECDSA_WITH_AES_256_CCM
+      ECDHE_ECDSA_WITH_AES_128_CCM_8
+      ECDHE_ECDSA_WITH_AES_256_CCM_8
+      ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+      ECDHE_RSA_WITH_AES_128_CBC_SHA256
+      ECDHE_ECDSA_WITH_AES_256_CBC_SHA384
+      ECDHE_RSA_WITH_AES_256_CBC_SHA384
+      ECDHE_ECDSA_WITH_AES_128_CBC_SHA
+      ECDHE_RSA_WITH_AES_128_CBC_SHA
+      ECDHE_ECDSA_WITH_AES_256_CBC_SHA
+      ECDHE_RSA_WITH_AES_256_CBC_SHA
+      ECDH_ECDSA_WITH_AES_128_GCM_SHA256
+      ECDH_RSA_WITH_AES_128_GCM_SHA256
+      ECDH_ECDSA_WITH_AES_256_GCM_SHA384
+      ECDH_RSA_WITH_AES_256_GCM_SHA384
+      ECDH_ECDSA_WITH_AES_128_CBC_SHA256
+      ECDH_RSA_WITH_AES_128_CBC_SHA256
+      ECDH_ECDSA_WITH_AES_256_CBC_SHA384
+      ECDH_RSA_WITH_AES_256_CBC_SHA384
+      ECDH_ECDSA_WITH_AES_128_CBC_SHA
+      ECDH_RSA_WITH_AES_128_CBC_SHA
+      ECDH_ECDSA_WITH_AES_256_CBC_SHA
+      ECDH_RSA_WITH_AES_256_CBC_SHA
+      RSA_WITH_AES_128_GCM_SHA256
+      RSA_WITH_AES_256_GCM_SHA384
+      RSA_WITH_AES_128_CCM
+      RSA_WITH_AES_256_CCM
+      RSA_WITH_AES_128_CCM_8
+      RSA_WITH_AES_256_CCM_8
+      RSA_WITH_AES_128_CBC_SHA256
+      RSA_WITH_AES_256_CBC_SHA256
+      RSA_WITH_AES_128_CBC_SHA
+      RSA_WITH_AES_256_CBC_SHA
+      ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA
+      ECDHE_RSA_WITH_3DES_EDE_CBC_SHA
+      ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA
+      ECDH_RSA_WITH_3DES_EDE_CBC_SHA
+      RSA_WITH_3DES_EDE_CBC_SHA
+   Common sign+hash functions:
+      with RSA: sha1 sha224 sha256 sha384 sha512
+      with ECDSA: sha1 sha224 sha256 sha384 sha512
+Using: ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+accepting connection from: ::1
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Client parameters:
+   Maximum version:      TLS 1.2
+   Compatible cipher suites:
+      ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+      ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+      ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+      ECDHE_RSA_WITH_AES_128_GCM_SHA256
+      ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+      ECDHE_RSA_WITH_AES_256_GCM_SHA384
+      ECDHE_ECDSA_WITH_AES_128_CCM
+      ECDHE_ECDSA_WITH_AES_256_CCM
+      ECDHE_ECDSA_WITH_AES_128_CCM_8
+      ECDHE_ECDSA_WITH_AES_256_CCM_8
+      ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+      ECDHE_RSA_WITH_AES_128_CBC_SHA256
+      ECDHE_ECDSA_WITH_AES_256_CBC_SHA384
+      ECDHE_RSA_WITH_AES_256_CBC_SHA384
+      ECDHE_ECDSA_WITH_AES_128_CBC_SHA
+      ECDHE_RSA_WITH_AES_128_CBC_SHA
+      ECDHE_ECDSA_WITH_AES_256_CBC_SHA
+      ECDHE_RSA_WITH_AES_256_CBC_SHA
+      ECDH_ECDSA_WITH_AES_128_GCM_SHA256
+      ECDH_RSA_WITH_AES_128_GCM_SHA256
+      ECDH_ECDSA_WITH_AES_256_GCM_SHA384
+      ECDH_RSA_WITH_AES_256_GCM_SHA384
+      ECDH_ECDSA_WITH_AES_128_CBC_SHA256
+      ECDH_RSA_WITH_AES_128_CBC_SHA256
+      ECDH_ECDSA_WITH_AES_256_CBC_SHA384
+      ECDH_RSA_WITH_AES_256_CBC_SHA384
+      ECDH_ECDSA_WITH_AES_128_CBC_SHA
+      ECDH_RSA_WITH_AES_128_CBC_SHA
+      ECDH_ECDSA_WITH_AES_256_CBC_SHA
+      ECDH_RSA_WITH_AES_256_CBC_SHA
+      RSA_WITH_AES_128_GCM_SHA256
+      RSA_WITH_AES_256_GCM_SHA384
+      RSA_WITH_AES_128_CCM
+      RSA_WITH_AES_256_CCM
+      RSA_WITH_AES_128_CCM_8
+      RSA_WITH_AES_256_CCM_8
+      RSA_WITH_AES_128_CBC_SHA256
+      RSA_WITH_AES_256_CBC_SHA256
+      RSA_WITH_AES_128_CBC_SHA
+      RSA_WITH_AES_256_CBC_SHA
+      ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA
+      ECDHE_RSA_WITH_3DES_EDE_CBC_SHA
+      ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA
+      ECDH_RSA_WITH_3DES_EDE_CBC_SHA
+      RSA_WITH_3DES_EDE_CBC_SHA
+   Common sign+hash functions:
+      with RSA: sha1 sha224 sha256 sha384 sha512
+      with ECDSA: sha1 sha224 sha256 sha384 sha512
+Using: ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+ERROR: SSL error 29 (BR_ERR_NO_CLIENT_AUTH)
+== DEMO DONE ==
