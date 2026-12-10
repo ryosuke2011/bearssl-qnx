@@ -203,6 +203,7 @@ whole port, and the reason PATCHES.md exists.
 | "run with -mirrorBaseline first" / missing requirements | metadata / dependency cache incomplete | `-mirrorBaseline`, then full `-mirror` (Ch. 1) |
 | `qcc`: "You don't have a valid license" | licence file not in `~/.qnx/license/` | copy it from the CLT's licence dir (Ch. 1) |
 | sshd dies at boot (`Memory fault`, RC 139) | stock QEMU image's sshd segfaults | use serial console + `curl` (Ch. 2) |
+| background job exits instantly with code 126 | the stock image has **no `setsid`** | detach long runs with `nohup ... &` instead |
 | Guest unreachable with stock run script | bridged networking assumed | QEMU user-net + hostfwd (Ch. 2) |
 | `BR_ERR_X509_TIME_UNKNOWN` on valid certs | `BR_USE_UNIX_TIME` not auto-detected for QNX | `-DBR_USE_UNIX_TIME=1` (Ch. 4) |
 | Seeding works on dev CPU, fails on a board | RDRAND masks the missing OS seeder | `-DBR_USE_URANDOM=1` (Ch. 4) |

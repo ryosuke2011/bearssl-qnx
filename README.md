@@ -75,13 +75,14 @@ patch = one reason, in `PATCHES.md`):
 | Check | Host (Linux x86_64) | QNX 8.0 guest (QEMU) |
 |---|---|---|
 | Build | ✅ exit 0 | ✅ exit 0 |
-| testcrypto (all) | ✅ 99 suites, 0 failures, exit 0 | ✅ 99 suites, 0 failures |
+| testcrypto (all) | ✅ 99 suites, 0 failures, exit 0 | ✅ 99 suites, 0 failures, exit 0 |
 | testx509 | ✅ 53 OK, 0 failures, exit 0 | ✅ 53 OK, 0 failures, exit 0 |
 | brssl mutual TLS | n/a | ✅ TLS 1.2, ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 |
 | Client-cert enforcement | n/a | ✅ certless client rejected (`BR_ERR_NO_CLIENT_AUTH`) |
 
 Logs: `logs/qnx-build2.log`, `logs/qnx-testcrypto.log`,
-`logs/qnx-testx509.log`, `logs/qnx-mtls-demo2.log`.
+`logs/qnx-testx509.log`, `logs/qnx-mtls-demo2.log`,
+`logs/qnx-session.log` (full guest session: `uname`, testx509, demo).
 
 ## Repository layout
 
