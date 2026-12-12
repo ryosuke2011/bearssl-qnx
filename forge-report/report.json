@@ -1,0 +1,94 @@
+{
+  "project": "qnx-bearssl",
+  "started": "2026-12-11T20:44:08+0000",
+  "stages": {
+    "build": {
+      "ok": true,
+      "rc": 0,
+      "seconds": 0.32,
+      "log_tail": [
+        "cp -r build-qnx/test/x509 build/.testdata/test/",
+        "cp demo/ca.pem demo/server-chain.pem demo/server-key.pem demo/client-chain.pem demo/client-key.pem build/.testdata/demo/",
+        "tar -cf build/bearssl-testdata.tar -C build/.testdata test demo",
+        "rm -rf build/.testdata",
+        "make: Leaving directory '/home/hatch/workspace/hackathon-relate/qnx-bearssl'"
+      ],
+      "artifacts": [
+        {
+          "file": "build/bearssl-testdata.tar",
+          "size": 112640,
+          "sha256": "e4c909c8961fd317ff51cd4b851564aaf9f9758f56b28d12569c0f96a109c052"
+        },
+        {
+          "file": "build/brssl",
+          "size": 432608,
+          "sha256": "4764433f878a5b1dc1fdbe8bce2bc041d5380f6f8c4c0718254756b1c6a00712"
+        },
+        {
+          "file": "build/testcrypto",
+          "size": 671112,
+          "sha256": "9aa5044d255bf2ffaa018752213dc329f24a378f900fe1c61cda9a57b2347e0d"
+        },
+        {
+          "file": "build/testx509",
+          "size": 85816,
+          "sha256": "f34cb11b2c1b0feec9259d4e88fefd4328d996ac9a95c6030d187556ef2bf0ac"
+        }
+      ]
+    },
+    "boot": {
+      "ok": true,
+      "reused": true,
+      "seconds": 0.0
+    },
+    "deploy": {
+      "ok": true,
+      "files": [
+        "build/bearssl-testdata.tar",
+        "build/brssl",
+        "build/testcrypto",
+        "build/testx509",
+        "guest-test.sh"
+      ]
+    },
+    "test": {
+      "ok": true,
+      "seconds": 117.51,
+      "results": [
+        {
+          "name": "testx509-53-cases",
+          "result": "PASS"
+        },
+        {
+          "name": "mtls-handshake-with-client-cert",
+          "result": "PASS"
+        },
+        {
+          "name": "mtls-certless-client-rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "testcrypto-cross-family-subset",
+          "result": "PASS"
+        }
+      ],
+      "transcript_tail": [
+        "# echo \"FORGE-BEGIN-\"\"TEST\"; cd /data/qnx-bearssl && sh guest-test.sh; echo \"FORGE-END-\"\"TEST\" rc=$?",
+        "",
+        "FORGE-BEGIN-TEST",
+        "testx509: rc=0 ok_cases=53 (baseline: rc=0, 53)",
+        "Name extraction: OK",
+        "Maximum data stack usage:    17",
+        "Maximum return stack usage:  27",
+        "FORGE-RESULT: PASS testx509-53-cases",
+        "FORGE-RESULT: PASS mtls-handshake-with-client-cert",
+        "FORGE-RESULT: PASS mtls-certless-client-rejected",
+        "testcrypto subset: rc=0 suites=20 (baseline: rc=0, 20, measured 106 s)",
+        "FORGE-RESULT: PASS testcrypto-cross-family-subset",
+        "FORGE-END-TEST rc=0"
+      ]
+    }
+  },
+  "verdict": "PASS",
+  "note": "all stages passed"
+}
