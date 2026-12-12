@@ -122,9 +122,19 @@ Copy this repository's `conf/QNX.mk` into the BearSSL tree and build:
 ```sh
 source ~/qnx800/qnxsdp-env.sh
 cp conf/QNX.mk BearSSL/conf/QNX.mk   # (paths as in your layout)
-cd BearSSL && make CONF=QNX
+cd BearSSL && rm -rf build && make CONF=QNX
 file build/testcrypto   # x86-64 QNX ELF
 ```
+
+**Do not skip the `rm -rf build`.** If you built the host baseline in
+this same tree in Chapter 3, BearSSL's Makefile will *not* rebuild for
+the new `CONF` — it reports "Nothing to be done for 'all'", exits 0,
+and leaves the host (Linux) binaries in `build/`. The port then
+appears to succeed until the guest refuses to run a Linux ELF. This
+was re-measured on 2026-12-13: same-tree `make CONF=QNX` after the
+host build did nothing; after `rm -rf build` it produced QNX ELFs in
+34 s. (`build-qnx.sh` in this repository already removes `build/`
+before compiling, for exactly this reason.)
 
 `conf/QNX.mk` is upstream's `conf/Unix.mk` with exactly three changes,
 each with its own reason (full write-up in `PATCHES.md`):
@@ -209,6 +219,7 @@ whole port, and the reason PATCHES.md exists.
 | Seeding works on dev CPU, fails on a board | RDRAND masks the missing OS seeder | `-DBR_USE_URANDOM=1` (Ch. 4) |
 | Certless client connects anyway | server started without `-CA` | `-CA` makes client auth mandatory (Ch. 6) |
 | testx509 "file not found" failures | fixtures not staged in the host layout | stage `build/` + `test/` as siblings (Ch. 5) |
+| `make CONF=QNX` says "Nothing to be done" and the binaries stay Linux ELFs | BearSSL's Makefile does not track `CONF` switches; the Chapter 3 host build is considered up to date | `rm -rf build` before `make CONF=QNX` (Ch. 4) |
 
 Closing thought: the whole port is one configuration file — but finding
 *which* file, and proving the result suite-by-suite and handshake-by-

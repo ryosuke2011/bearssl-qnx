@@ -16,6 +16,12 @@ fi
 cd BearSSL
 git checkout "$REV"
 cp "../conf/$CONF.mk" conf/
+# BearSSL's Makefile does not track CONF switches: if this tree was
+# already built for the host, `make CONF=QNX` reports "Nothing to be
+# done" and silently keeps the host ELF binaries. Drop any previous
+# build output so the target build always starts clean (measured
+# 2026-12-13, see CODELAB.md Chapter 4).
+rm -rf build
 make CONF="$CONF"
 echo "Built for QNX 8.0 ($ARCH). On the target/guest, run:"
 echo "  ./build/testcrypto all   # 99 suites, 0 failures"
