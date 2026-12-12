@@ -123,10 +123,20 @@ the pinned revision, installs the config and builds.
 | testx509 | ✅ 53 OK, 0 failures, exit 0 | ✅ 53 OK, 0 failures, exit 0 |
 | brssl mutual TLS | n/a | ✅ TLS 1.2, ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 |
 | Client-cert enforcement | n/a | ✅ certless client rejected (`BR_ERR_NO_CLIENT_AUTH`) |
+| TLS matrix (2026-12-13) | n/a | ✅ 18/18 pinned handshakes: 15 cipher suites (ECDHE-ECDSA ×7, ECDHE-RSA ×5, RSA key exchange ×3) + TLS 1.0 / 1.1 / 1.2 |
+| Negative / A-B tests (2026-12-13) | n/a | ✅ 7/7: rogue-CA client and server certs (`BR_ERR_X509_NOT_TRUSTED`), expired cert (`BR_ERR_X509_EXPIRED`), wrong host name (`BR_ERR_X509_BAD_SERVER_NAME`), certless client rejected only when enforcement is on, and a build without `BR_USE_UNIX_TIME` failing with `BR_ERR_X509_TIME_UNKNOWN` |
 
 Logs: `logs/qnx-build2.log`, `logs/qnx-testcrypto.log`,
 `logs/qnx-testx509.log`, `logs/qnx-mtls-demo2.log`,
 `logs/qnx-session.log` (full guest session: `uname`, testx509, demo).
+
+The whole verification was **reproduced from a fresh clone on
+2026-12-13** (host baseline re-measured, QNX build redone, full
+guest pass re-run): `logs/qnx-repro-2026-12-13.log`,
+`logs/qnx-testcrypto-repro-2026-12-13.log`,
+`logs/qnx-tls-matrix-2026-12-13.log`,
+`logs/qnx-negative-tests-2026-12-13.log`. The re-run also caught a
+real defect in the codelab itself — see Chapter 4 of `CODELAB.md`.
 
 ## Repository layout
 

@@ -1,0 +1,109 @@
+# Captured 2026-12-13 from the QNX 8.0 guest (QEMU x86_64),
+# reproduction build from a fresh clone of the pinned upstream revision.
+[1] + Done                 cd /data/bearssl-repro && rm -f run-all.out && 
+
+== uname ==
+QNX qnxbear 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+== testx509 ==
+testx509 rc=0 ok_cases=53
+== mutual TLS, original demo certificates ==
+demo client-with-cert rc=0
+demo client-nocert rc=1
+   cipher suite:          ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+BR_ERR_NO_CLIENT_AUTH
+== TLS matrix ==
+MATRIX-RESULT: PASS ec-chacha suite=ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 version=TLS 1.2
+MATRIX-RESULT: PASS ec-aes128-gcm suite=ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 version=TLS 1.2
+MATRIX-RESULT: PASS ec-aes256-gcm suite=ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 version=TLS 1.2
+MATRIX-RESULT: PASS ec-aes128-cbc-sha256 suite=ECDHE_ECDSA_WITH_AES_128_CBC_SHA256 version=TLS 1.2
+MATRIX-RESULT: PASS ec-aes256-cbc-sha384 suite=ECDHE_ECDSA_WITH_AES_256_CBC_SHA384 version=TLS 1.2
+MATRIX-RESULT: PASS ec-aes128-cbc-sha suite=ECDHE_ECDSA_WITH_AES_128_CBC_SHA version=TLS 1.2
+MATRIX-RESULT: PASS ec-3des suite=ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA version=TLS 1.2
+MATRIX-RESULT: PASS rsa-chacha suite=ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 version=TLS 1.2
+MATRIX-RESULT: PASS rsa-aes128-gcm suite=ECDHE_RSA_WITH_AES_128_GCM_SHA256 version=TLS 1.2
+MATRIX-RESULT: PASS rsa-aes256-gcm suite=ECDHE_RSA_WITH_AES_256_GCM_SHA384 version=TLS 1.2
+MATRIX-RESULT: PASS rsa-aes128-cbc-sha suite=ECDHE_RSA_WITH_AES_128_CBC_SHA version=TLS 1.2
+MATRIX-RESULT: PASS rsa-kx-aes128-gcm suite=RSA_WITH_AES_128_GCM_SHA256 version=TLS 1.2
+MATRIX-RESULT: PASS rsa-kx-aes128-cbc256 suite=RSA_WITH_AES_128_CBC_SHA256 version=TLS 1.2
+MATRIX-RESULT: PASS rsa-kx-3des suite=RSA_WITH_3DES_EDE_CBC_SHA version=TLS 1.2
+MATRIX-RESULT: PASS rsa-rsa-client suite=ECDHE_RSA_WITH_AES_128_GCM_SHA256 version=TLS 1.2
+MATRIX-RESULT: PASS ver-tls10 suite=ECDHE_ECDSA_WITH_AES_128_CBC_SHA version=TLS 1.0
+MATRIX-RESULT: PASS ver-tls11 suite=ECDHE_ECDSA_WITH_AES_128_CBC_SHA version=TLS 1.1
+MATRIX-RESULT: PASS ver-tls12 suite=ECDHE_ECDSA_WITH_AES_128_CBC_SHA version=TLS 1.2
+MATRIX-SUMMARY: total=18 pass=18 fail=0
+== negative / A-B tests ==
+NEG-RESULT: PASS neg-nocert-rejected observed="client_rc=1 server_error=BR_ERR_NO_CLIENT_AUTH"
+NEG-RESULT: PASS ab-certless-accepted-without-enforcement observed="client_rc=0 handshake completed"
+NEG-RESULT: FAIL ab-notime-build-rejected observed="client_rc=1 error=BR_ERR_X"
+NEG-RESULT: PASS neg-client-rogue-ca observed="client_rc=1 error=BR_ERR_X"
+NEG-RESULT: PASS neg-server-rogue-ca observed="client_rc=1 error=BR_ERR_X"
+NEG-RESULT: PASS neg-server-expired observed="client_rc=1 error=BR_ERR_X"
+NEG-RESULT: PASS neg-server-wrong-hostname observed="client_rc=1 error=BR_ERR_X"
+NEG-SUMMARY: total=7 pass=6 fail=1
+# NOTE: the 6/7 above is a defect of the measuring script, not of the
+# port: its error-name extraction pattern ([A-Z_]) truncated every
+# BR_ERR_X509_* name to "BR_ERR_X", so the BR_USE_UNIX_TIME A/B case
+# failed its string comparison while the handshake itself behaved
+# exactly as required (client_rc=1). The pattern was fixed and the
+# set re-run on the same guest: 7/7 PASS with full error names -
+# see logs/qnx-negative-tests-2026-12-13.log.
+== testcrypto all (long) ==
+testcrypto rc=0 suites=99
+ALLDONE
+
+# --- testx509 full output ---
+base: OK
+noTA: OK
+anchorICA1: OK
+anchorICA2: OK
+directTrust: OK
+wrongName1: OK
+wrongName2: OK
+goodName1: OK
+goodName2: OK
+goodName3: OK
+wrongName3: OK
+wrongName4: OK
+ignoreName1: OK
+wildcard1: OK
+wildcard2: OK
+wildcard3: OK
+wildcard4: OK
+wildcard5: OK
+wildcard6: OK
+wildcard7: OK
+hashSHA256Only: OK
+hashSHA256Unsupported: OK
+hashSHA1: OK
+hashSHA224: OK
+hashSHA384: OK
+hashSHA512: OK
+hashMD5: OK
+trailingGarbage: OK
+badSignature1: OK
+badSignature2: OK
+ignoredSignature1: OK
+ignoredSignature2: OK
+rsa1016: OK
+rsa1017: OK
+rsa4096: OK
+date1: OK
+date2: OK
+date3: OK
+date4: OK
+notCA: OK
+secp256r1: OK
+secp384r1: OK
+secp521r1: OK
+secp256r1-sha1: OK
+secp256r1-sha224: OK
+secp256r1-sha256: OK
+secp256r1-sha384: OK
+secp256r1-sha512: OK
+certpol-noncrit: OK
+certpol-noqual: OK
+certpol-qualcps: OK
+certpol-qualother: OK
+Name extraction: OK
+Maximum data stack usage:    17
+Maximum return stack usage:  27

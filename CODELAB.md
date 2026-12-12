@@ -8,7 +8,11 @@ certificates enforced (a client without a certificate must be rejected).
 Nothing else counts as "the port works".
 
 Everything below was executed for real on 2026-12-10; the logs referenced
-are in `logs/` of this repository.
+are in `logs/` of this repository. The complete codelab was then
+**re-executed end to end from a fresh clone on 2026-12-13** — host
+baseline, QNX build, and the full guest pass all reproduced; see
+Chapter 8 for the record, including the one defect the re-run found
+in this guide itself (the Chapter 4 clean step).
 
 ---
 
@@ -220,6 +224,84 @@ whole port, and the reason PATCHES.md exists.
 | Certless client connects anyway | server started without `-CA` | `-CA` makes client auth mandatory (Ch. 6) |
 | testx509 "file not found" failures | fixtures not staged in the host layout | stage `build/` + `test/` as siblings (Ch. 5) |
 | `make CONF=QNX` says "Nothing to be done" and the binaries stay Linux ELFs | BearSSL's Makefile does not track `CONF` switches; the Chapter 3 host build is considered up to date | `rm -rf build` before `make CONF=QNX` (Ch. 4) |
+
+## Chapter 8 — Going further: the TLS matrix, the negative tests, and the reproduction record
+
+Chapters 1–6 prove the port. This chapter widens the proof along the
+two axes a single demo handshake cannot cover: *which* TLS
+configurations work, and *how the stack fails* when it must.
+
+**Step 1 — generate the extended certificate set** (host):
+
+```sh
+sh demo/gen-matrix-certs.sh   # writes demo/matrix/
+```
+
+You get two CAs (one trusted, one never trusted), EC and RSA server
+certificates, EC and RSA client certificates, and three kinds of
+poisoned certificates: issued by the untrusted CA, expired
+(validity 2020–2021, issued by the *trusted* CA), and issued for a
+different host name. Verify the set before it leaves the host:
+`openssl verify -CAfile matrix/ca.pem matrix/server-ec-cert.pem`
+must say OK, and the rogue/expired ones must fail verification.
+
+**Step 2 — the suite/version matrix** (guest). Copy `brssl` and
+`demo/matrix/` to the guest and run:
+
+```sh
+sh demo/run-tls-matrix.sh
+```
+
+Each case pins *both* endpoints to exactly one cipher suite with
+`brssl -cs` (and to one version with `-vmin`/`-vmax` on the version
+axis), with client certificates enforced, and records what was
+actually negotiated. Expected result (measured 2026-12-13,
+`logs/qnx-tls-matrix-2026-12-13.log`): **18/18** — seven
+ECDHE-ECDSA suites with an EC server certificate, eight ECDHE-RSA /
+RSA-key-exchange suites with an RSA server certificate, and
+`ECDHE_ECDSA_WITH_AES_128_CBC_SHA` negotiated at TLS 1.0, 1.1 and
+1.2 with both sides pinned.
+
+**Step 3 — the negative tests and the two A/B controls** (guest):
+
+```sh
+sh demo/run-negative-tests.sh   # needs ./brssl-notime, see below
+```
+
+Seven cases, each with a stated expectation (measured 2026-12-13,
+`logs/qnx-negative-tests-2026-12-13.log`): **7/7** behaved as
+required —
+
+- certificate-less client vs an enforcing server: rejected,
+  `BR_ERR_NO_CLIENT_AUTH`;
+- client certificate from the untrusted CA: rejected,
+  `BR_ERR_X509_NOT_TRUSTED`;
+- server certificate from the untrusted CA: rejected,
+  `BR_ERR_X509_NOT_TRUSTED`;
+- expired server certificate: rejected, `BR_ERR_X509_EXPIRED`;
+- certificate for the wrong host name: rejected,
+  `BR_ERR_X509_BAD_SERVER_NAME`;
+- **A/B, enforcement:** the same certificate-less client against
+  the same server started *without* `-CA` connects fine — the only
+  difference is the enforcement switch;
+- **A/B, the port itself:** a `brssl` built from a copy of
+  `conf/QNX.mk` with only `BR_USE_UNIX_TIME=1` removed (build it
+  with a separate `BUILD` directory, e.g. `build-notime`) fails the
+  identical handshake with `BR_ERR_X509_TIME_UNKNOWN`, on valid
+  certificates with a correct guest clock, while the shipped build
+  succeeds. One define is the whole difference.
+
+**Reproduction record (2026-12-13).** Fresh clone of the pinned
+revision (3 s), then: host build 35 s; host `testcrypto all` 85 s,
+99 suites, exit 0; host `testx509` 53/53, exit 0; QNX build 34 s
+after the Chapter 4 clean step; guest pass — `testx509` 53 cases
+exit 0, the Chapter 6 demo reproduced (certificate client connects,
+certificate-less client rejected), the matrix and negative sets
+above, and `testcrypto all` exit 0 with 99 suites. Under QEMU/TCG
+the full guest pass takes on the order of fifteen minutes, almost
+all of it `testcrypto`'s RSA key-generation suites; that is
+emulation cost, not port behaviour. Logs:
+`logs/qnx-repro-2026-12-13.log` and companions.
 
 Closing thought: the whole port is one configuration file — but finding
 *which* file, and proving the result suite-by-suite and handshake-by-

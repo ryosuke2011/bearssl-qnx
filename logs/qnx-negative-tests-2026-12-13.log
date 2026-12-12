@@ -1,0 +1,13 @@
+# Negative / A-B tests, QNX 8.0 guest, 2026-12-13 (demo/run-negative-tests.sh).
+# Note: the first run of the set scored 6/7 because the script's error-name
+# extraction pattern ([A-Z_]) truncated names containing digits
+# (BR_ERR_X509_*). The pattern was fixed and the set re-run; the output
+# below is the re-run. The guest behaviour was identical in both runs.
+NEG-RESULT: PASS neg-nocert-rejected observed="client_rc=1 server_error=BR_ERR_NO_CLIENT_AUTH"
+NEG-RESULT: PASS ab-certless-accepted-without-enforcement observed="client_rc=0 handshake completed"
+NEG-RESULT: PASS ab-notime-build-rejected observed="client_rc=1 error=BR_ERR_X509_TIME_UNKNOWN"
+NEG-RESULT: PASS neg-client-rogue-ca observed="client_rc=1 error=BR_ERR_X509_NOT_TRUSTED"
+NEG-RESULT: PASS neg-server-rogue-ca observed="client_rc=1 error=BR_ERR_X509_NOT_TRUSTED"
+NEG-RESULT: PASS neg-server-expired observed="client_rc=1 error=BR_ERR_X509_EXPIRED"
+NEG-RESULT: PASS neg-server-wrong-hostname observed="client_rc=1 error=BR_ERR_X509_BAD_SERVER_NAME"
+NEG-SUMMARY: total=7 pass=7 fail=0

@@ -44,7 +44,7 @@ echo 'should not get through' | $B client localhost:$PORT -CA $D/ca.pem > neg1-c
 crc=$?
 sleep 1
 kill $SRVPID 2>/dev/null; wait $SRVPID 2>/dev/null
-err=$(grep -o "BR_ERR_[A-Z_]*" neg1-srv.log | head -1)
+err=$(grep -o "BR_ERR_[A-Z0-9_]*" neg1-srv.log | head -1)
 if [ $crc -ne 0 ] && [ "$err" = "BR_ERR_NO_CLIENT_AUTH" ]; then
   verdict neg-nocert-rejected 0 "client_rc=$crc server_error=$err"
 else
@@ -77,7 +77,7 @@ start_server ./brssl-notime $D/server-chain.pem $D/server-key.pem $D/ca.pem neg3
   -cert $D/client-chain.pem -key $D/client-key.pem > neg3-cli.log 2>&1
 crc=$?
 kill $SRVPID 2>/dev/null; wait $SRVPID 2>/dev/null
-err=$(cat neg3-cli.log neg3-srv.log | grep -o "BR_ERR_[A-Z_]*" | head -1)
+err=$(cat neg3-cli.log neg3-srv.log | grep -o "BR_ERR_[A-Z0-9_]*" | head -1)
 if [ $crc -ne 0 ] && [ "$err" = "BR_ERR_X509_TIME_UNKNOWN" ]; then
   verdict ab-notime-build-rejected 0 "client_rc=$crc error=$err"
 else
@@ -93,7 +93,7 @@ echo 'rogue client' | $B client localhost:$PORT -CA $M/ca.pem \
 crc=$?
 sleep 1
 kill $SRVPID 2>/dev/null; wait $SRVPID 2>/dev/null
-err=$(cat neg4-cli.log neg4-srv.log | grep -o "BR_ERR_[A-Z_]*" | head -1)
+err=$(cat neg4-cli.log neg4-srv.log | grep -o "BR_ERR_[A-Z0-9_]*" | head -1)
 if [ $crc -ne 0 ]; then
   verdict neg-client-rogue-ca 0 "client_rc=$crc error=$err"
 else
@@ -108,7 +108,7 @@ echo 'hi' | $B client localhost:$PORT -CA $M/ca.pem \
   -cert $M/client-ec-chain.pem -key $M/client-ec-key.pem > neg5-cli.log 2>&1
 crc=$?
 kill $SRVPID 2>/dev/null; wait $SRVPID 2>/dev/null
-err=$(grep -o "BR_ERR_[A-Z_]*" neg5-cli.log | head -1)
+err=$(grep -o "BR_ERR_[A-Z0-9_]*" neg5-cli.log | head -1)
 if [ $crc -ne 0 ]; then
   verdict neg-server-rogue-ca 0 "client_rc=$crc error=$err"
 else
@@ -123,7 +123,7 @@ echo 'hi' | $B client localhost:$PORT -CA $M/ca.pem \
   -cert $M/client-ec-chain.pem -key $M/client-ec-key.pem > neg6-cli.log 2>&1
 crc=$?
 kill $SRVPID 2>/dev/null; wait $SRVPID 2>/dev/null
-err=$(grep -o "BR_ERR_[A-Z_]*" neg6-cli.log | head -1)
+err=$(grep -o "BR_ERR_[A-Z0-9_]*" neg6-cli.log | head -1)
 if [ $crc -ne 0 ]; then
   verdict neg-server-expired 0 "client_rc=$crc error=$err"
 else
@@ -138,7 +138,7 @@ echo 'hi' | $B client localhost:$PORT -CA $M/ca.pem \
   -cert $M/client-ec-chain.pem -key $M/client-ec-key.pem > neg7-cli.log 2>&1
 crc=$?
 kill $SRVPID 2>/dev/null; wait $SRVPID 2>/dev/null
-err=$(grep -o "BR_ERR_[A-Z_]*" neg7-cli.log | head -1)
+err=$(grep -o "BR_ERR_[A-Z0-9_]*" neg7-cli.log | head -1)
 if [ $crc -ne 0 ]; then
   verdict neg-server-wrong-hostname 0 "client_rc=$crc error=$err"
 else
