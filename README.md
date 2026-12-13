@@ -157,6 +157,12 @@ CA; server keys EC P-256 and RSA-2048). Raw logs:
 | Resumed handshake, ECDHE-ECDSA / ECDHE-RSA | 51.1 / 51.5 ms median, 100/100 resumed | 0.19 / 0.19 ms median, 100/100 resumed |
 | Bulk throughput, AES-128-GCM (ECDSA / RSA config) | 13.2 / 12.5 MiB/s | 1168 / 1122 MiB/s |
 
+![BearSSL performance, QNX guest vs host: handshake latency and bulk throughput](logs/perf-comparison-2026-12-13.png)
+
+*The table above as a chart (medians of 100 runs; bulk on a log
+scale). Guest numbers are QEMU TCG emulation measurements, not
+a claim about real QNX hardware performance.*
+
 Read the guest column as an emulation measurement, not a hardware
 one: the guest is QEMU in TCG mode (no KVM) with user-mode
 networking, so its loopback round trips and every emulated
