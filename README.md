@@ -138,6 +138,38 @@ guest pass re-run): `logs/qnx-repro-2026-12-13.log`,
 `logs/qnx-negative-tests-2026-12-13.log`. The re-run also caught a
 real defect in the codelab itself — see Chapter 4 of `CODELAB.md`.
 
+## Performance (measured 2026-12-13)
+
+`demo/bench-tls.c` times real TLS sessions between two BearSSL
+endpoints over loopback TCP: full and resumed (session-ID) TLS 1.2
+handshakes, and bulk application-data transfer in 16 KiB records.
+Handshake latency is the client-observed wall time from just before
+`connect()` to handshake completion (median of 100 runs after a
+3-run warm-up); bulk is 32 MiB client → server, timed until the
+server confirms receipt. Certificates are the matrix set (EC P-256
+CA; server keys EC P-256 and RSA-2048). Raw logs:
+`logs/qnx-perf-2026-12-13.log`, `logs/host-perf-2026-12-13.log`.
+
+| Measurement | QNX 8.0 guest (QEMU) | Host (native Linux) |
+|---|---|---|
+| Full handshake, ECDHE-ECDSA-AES128-GCM | 81.7 ms median | 43.9 ms median |
+| Full handshake, ECDHE-RSA-AES128-GCM | 102.2 ms median | 45.9 ms median |
+| Resumed handshake, ECDHE-ECDSA / ECDHE-RSA | 51.1 / 51.5 ms median, 100/100 resumed | 0.19 / 0.19 ms median, 100/100 resumed |
+| Bulk throughput, AES-128-GCM (ECDSA / RSA config) | 13.2 / 12.5 MiB/s | 1168 / 1122 MiB/s |
+
+Read the guest column as an emulation measurement, not a hardware
+one: the guest is QEMU in TCG mode (no KVM) with user-mode
+networking, so its loopback round trips and every emulated
+instruction are paid for in wall time. Two things the numbers do
+show on the target itself: session resumption works end to end on
+QNX (100/100 sessions actually resumed, verified by session ID),
+and it removes the asymmetric-crypto part of the handshake —
+81.7 → 51.1 ms (ECDSA) and 102.2 → 51.5 ms (RSA). The remaining
+~51 ms floor of a resumed handshake is per-message round-trip cost
+in the emulated stack, not cryptography: a resumed handshake has
+almost no crypto left, and the same measurement costs 0.19 ms
+natively. No performance figure is claimed for real QNX hardware.
+
 ## Repository layout
 
 - `conf/QNX.mk` — the port itself (the only file added to upstream)
@@ -147,7 +179,9 @@ real defect in the codelab itself — see Chapter 4 of `CODELAB.md`.
 - `CODELAB.md` — the codelab: port BearSSL to QNX 8.0 and prove mutual TLS
 - `demo/` — certificate generation + the mutual-TLS demo script;
   `gen-matrix-certs.sh` / `run-tls-matrix.sh` / `run-negative-tests.sh`
-  generate and run the extended TLS matrix and negative-test set
+  generate and run the extended TLS matrix and negative-test set;
+  `bench-tls.c` / `run-bench.sh` are the TLS performance benchmark
+  behind the Performance section above
 - `forge-report/` — an independent QNX Forge verification report for
   this port (build → boot → deploy → test in the guest, 4/4 PASS)
 - `logs/` — build and test logs, host and target

@@ -1,0 +1,18 @@
+BENCH-ENV guest=qemu-system-x86_64 -m 1G -smp 2 -cpu max, virtio-net-pci + user-mode networking (loopback inside guest), TCG emulation (no KVM)
+BENCH-ENV binary=bench-tls-qnx (ntox86_64-gcc -O2, conf/QNX.mk build of BearSSL v0.6-39-g7bea48e)
+BENCH-RUN date=2026-12-13 11:57:36 UTC
+BENCH-RUN uname=QNX qnxbear 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+BENCH-RUN iters=100 bulk_mib=32 certdir=./matrix
+BENCH certdir=./matrix iters=100 bulk_mib=32
+CONFIG name=ecdsa suite=ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 server_key=EC P-256
+FULL n=100 median_ms=81.684 min_ms=75.926 max_ms=150.635 mean_ms=84.570
+RESUMED-OK resumed=100 of 100
+RESUMED n=100 median_ms=51.102 min_ms=48.298 max_ms=68.034 mean_ms=51.438
+BULK suite=ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 bytes=33554432 seconds=2.429 mib_per_s=13.18
+CONFIG name=rsa suite=ECDHE_RSA_WITH_AES_128_GCM_SHA256 server_key=RSA-2048
+FULL n=100 median_ms=102.219 min_ms=95.502 max_ms=129.878 mean_ms=104.506
+RESUMED-OK resumed=100 of 100
+RESUMED n=100 median_ms=51.529 min_ms=48.679 max_ms=63.921 mean_ms=52.082
+BULK suite=ECDHE_RSA_WITH_AES_128_GCM_SHA256 bytes=33554432 seconds=2.552 mib_per_s=12.54
+BENCH-DONE
+BENCH-RUN done

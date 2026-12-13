@@ -1,0 +1,17 @@
+BENCH-ENV host cpus=4 cpu=AMD EPYC 9D25 126-Core Processor
+BENCH-RUN date=2026-12-13 11:31:02 UTC
+BENCH-RUN uname=Linux htch-runtime 7.0.0-56-generic #1 SMP PREEMPT_DYNAMIC Mon Dec  7 13:13:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+BENCH-RUN iters=100 bulk_mib=32 certdir=/home/hatch/workspace/hackathon-relate/bearssl-qnx/demo/matrix
+BENCH certdir=/home/hatch/workspace/hackathon-relate/bearssl-qnx/demo/matrix iters=100 bulk_mib=32
+CONFIG name=ecdsa suite=ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 server_key=EC P-256
+FULL n=100 median_ms=43.909 min_ms=42.970 max_ms=49.008 mean_ms=44.038
+RESUMED-OK resumed=100 of 100
+RESUMED n=100 median_ms=0.193 min_ms=0.188 max_ms=0.398 mean_ms=0.210
+BULK suite=ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 bytes=33554432 seconds=0.027 mib_per_s=1168.37
+CONFIG name=rsa suite=ECDHE_RSA_WITH_AES_128_GCM_SHA256 server_key=RSA-2048
+FULL n=100 median_ms=45.854 min_ms=44.678 max_ms=48.004 mean_ms=45.731
+RESUMED-OK resumed=100 of 100
+RESUMED n=100 median_ms=0.194 min_ms=0.190 max_ms=0.340 mean_ms=0.202
+BULK suite=ECDHE_RSA_WITH_AES_128_GCM_SHA256 bytes=33554432 seconds=0.029 mib_per_s=1121.60
+BENCH-DONE
+BENCH-RUN done
