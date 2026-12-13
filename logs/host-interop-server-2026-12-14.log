@@ -1,0 +1,66 @@
+2026-12-13T17:32:52 strict servers starting
+2026-12-13T17:32:52 EC listening on 18443
+2026-12-13T17:32:52 RSA listening on 18444
+2026-12-13T17:33:09 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 1\n'
+2026-12-13T17:33:09 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 2\n'
+2026-12-13T17:33:09 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 3\n'
+2026-12-13T17:33:10 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 4\n'
+2026-12-13T17:33:10 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 5\n'
+2026-12-13T17:33:10 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 6\n'
+2026-12-13T17:33:10 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 7\n'
+2026-12-13T17:33:11 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 8\n'
+2026-12-13T17:33:11 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 9\n'
+2026-12-13T17:33:11 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 10\n'
+2026-12-13T17:33:11 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 11\n'
+2026-12-13T17:33:12 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 12\n'
+2026-12-13T17:33:12 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 13\n'
+2026-12-13T17:33:12 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 14\n'
+2026-12-13T17:33:13 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 15\n'
+2026-12-13T17:33:13 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 16\n'
+2026-12-13T17:33:13 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 17\n'
+2026-12-13T17:33:13 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 18\n'
+2026-12-13T17:33:14 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 19\n'
+2026-12-13T17:33:14 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 20\n'
+2026-12-13T17:33:14 RSA ACCEPT cipher=ECDHE-RSA-AES256-GCM-SHA384 peerCN=qnx-client-rsa data=b'interop probe RSA 1\n'
+2026-12-13T17:33:14 RSA ACCEPT cipher=ECDHE-RSA-AES256-GCM-SHA384 peerCN=qnx-client-rsa data=b'interop probe RSA 2\n'
+2026-12-13T17:33:15 RSA ACCEPT cipher=ECDHE-RSA-AES256-GCM-SHA384 peerCN=qnx-client-rsa data=b'interop probe RSA 3\n'
+2026-12-13T17:33:15 RSA ACCEPT cipher=ECDHE-RSA-AES256-GCM-SHA384 peerCN=qnx-client-rsa data=b'interop probe RSA 4\n'
+2026-12-13T17:33:15 RSA ACCEPT cipher=ECDHE-RSA-AES256-GCM-SHA384 peerCN=qnx-client-rsa data=b'interop probe RSA 5\n'
+2026-12-13T17:33:15 EC REJECT from ('127.0.0.1', 38322): [SSL: PEER_DID_NOT_RETURN_A_CERTIFICATE] peer did not return a certificate (_ssl.c:1000)
+2026-12-13T17:33:16 EC REJECT from ('127.0.0.1', 38324): [SSL: PEER_DID_NOT_RETURN_A_CERTIFICATE] peer did not return a certificate (_ssl.c:1000)
+2026-12-13T17:33:16 EC REJECT from ('127.0.0.1', 38340): [SSL: PEER_DID_NOT_RETURN_A_CERTIFICATE] peer did not return a certificate (_ssl.c:1000)
+2026-12-13T17:33:16 EC REJECT from ('127.0.0.1', 38342): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+2026-12-13T17:33:16 EC REJECT from ('127.0.0.1', 33090): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+2026-12-13T17:35:14 strict servers starting
+2026-12-13T17:35:14 RSA listening on 18444
+2026-12-13T17:35:14 EC listening on 18443
+2026-12-13T17:36:44 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 1\n'
+2026-12-13T17:36:44 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 2\n'
+2026-12-13T17:36:44 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 3\n'
+2026-12-13T17:36:44 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 4\n'
+2026-12-13T17:36:45 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 5\n'
+2026-12-13T17:36:45 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 6\n'
+2026-12-13T17:36:45 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 7\n'
+2026-12-13T17:36:45 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 8\n'
+2026-12-13T17:36:46 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 9\n'
+2026-12-13T17:36:46 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 10\n'
+2026-12-13T17:36:46 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 11\n'
+2026-12-13T17:36:46 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 12\n'
+2026-12-13T17:36:47 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 13\n'
+2026-12-13T17:36:47 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 14\n'
+2026-12-13T17:36:47 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 15\n'
+2026-12-13T17:36:47 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 16\n'
+2026-12-13T17:36:48 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 17\n'
+2026-12-13T17:36:48 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 18\n'
+2026-12-13T17:36:48 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 19\n'
+2026-12-13T17:36:49 EC ACCEPT cipher=ECDHE-ECDSA-AES256-GCM-SHA384 peerCN=qnx-client data=b'interop probe EC 20\n'
+2026-12-13T17:36:49 RSA ACCEPT cipher=ECDHE-RSA-AES256-GCM-SHA384 peerCN=qnx-client-rsa data=b'interop probe RSA 1\n'
+2026-12-13T17:36:49 RSA ACCEPT cipher=ECDHE-RSA-AES256-GCM-SHA384 peerCN=qnx-client-rsa data=b'interop probe RSA 2\n'
+2026-12-13T17:36:49 RSA ACCEPT cipher=ECDHE-RSA-AES256-GCM-SHA384 peerCN=qnx-client-rsa data=b'interop probe RSA 3\n'
+2026-12-13T17:36:50 RSA ACCEPT cipher=ECDHE-RSA-AES256-GCM-SHA384 peerCN=qnx-client-rsa data=b'interop probe RSA 4\n'
+2026-12-13T17:36:50 RSA ACCEPT cipher=ECDHE-RSA-AES256-GCM-SHA384 peerCN=qnx-client-rsa data=b'interop probe RSA 5\n'
+2026-12-13T17:36:50 EC REJECT from ('127.0.0.1', 49170): [SSL: PEER_DID_NOT_RETURN_A_CERTIFICATE] peer did not return a certificate (_ssl.c:1000)
+2026-12-13T17:36:51 EC REJECT from ('127.0.0.1', 49172): [SSL: PEER_DID_NOT_RETURN_A_CERTIFICATE] peer did not return a certificate (_ssl.c:1000)
+2026-12-13T17:36:51 EC REJECT from ('127.0.0.1', 49174): [SSL: PEER_DID_NOT_RETURN_A_CERTIFICATE] peer did not return a certificate (_ssl.c:1000)
+2026-12-13T17:36:51 EC REJECT from ('127.0.0.1', 49186): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+2026-12-13T17:36:52 EC REJECT from ('127.0.0.1', 49202): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)

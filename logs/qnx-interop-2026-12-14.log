@@ -1,0 +1,890 @@
+=== BearSSL-on-QNX <-> OpenSSL-on-host interop ===
+Sun Dec 13 17:36:42 UTC 2026
+QNX qnxbear 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+waiting for host servers...
+host servers up (after 0x2s)
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 1] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 2] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+ok
+stdin closed...
+SSL closed normally
+[EC run 3] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 4] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 5] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 6] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 7] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 8] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 9] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 10] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 11] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 12] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 13] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 14] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 15] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 16] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 17] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 18] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 19] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[EC run 20] rc=0
+RESULT EC: 20/20 client-success
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key is not EC
+using RSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_RSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[RSA run 1] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key is not EC
+using RSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_RSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[RSA run 2] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key is not EC
+using RSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_RSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[RSA run 3] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key is not EC
+using RSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_RSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[RSA run 4] rc=0
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key is not EC
+using RSA, hash = 4 (SHA-256)
+Handshake completed
+   version:               TLS 1.2
+   cipher suite:          ECDHE_RSA_WITH_AES_256_GCM_SHA384
+   ECDHE curve:           Curve25519
+   secure renegotiation:  yes
+stdin closed...
+SSL closed normally
+[RSA run 5] rc=0
+RESULT RSA: 5/5 client-success
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+ERROR: SSL error 296 (received alert 40)
+[CERTLESS run 1] rc=1
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+ERROR: SSL error 296 (received alert 40)
+[CERTLESS run 2] rc=1
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+socket closed...
+[CERTLESS run 3] rc=1
+RESULT CERTLESS: 0/3 client-success
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+ERROR: SSL error 304 (received alert 48)
+[ROGUE run 1] rc=1
+connecting to: 10.0.2.2
+connected.
+Algorithms:
+   RNG:           rdrand
+   AES/CBC (enc): x86ni
+   AES/CBC (dec): x86ni
+   AES/CTR:       x86ni
+   AES/CCM:       x86ni
+   DES/CBC (enc): ct
+   DES/CBC (dec): ct
+   GHASH (GCM):   pclmul
+   ChaCha20:      sse2
+   Poly1305:      ctmulq
+   EC:            all_m31
+   ECDSA:         i31_asn1
+   RSA (vrfy):    i62
+Server requests a client certificate.
+--- anchor DN list start ---
+--- anchor DN list end ---
+supported: RSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+supported: ECDSA signatures: SHA-224 SHA-256 SHA-384 SHA-512
+server key curve: secp256r1 (23)
+using ECDSA, hash = 4 (SHA-256)
+ERROR: SSL error 304 (received alert 48)
+[ROGUE run 2] rc=1
+RESULT ROGUE: 0/2 client-success
+=== interop guest side done ===
