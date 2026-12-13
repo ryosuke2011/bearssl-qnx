@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BearSSL on QNX 8.0 — Codelab: port, prove, interoperate</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0;line-height:1.55}
+header{padding:28px 20px 10px;background:#1e293b}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:2px 0;color:#94a3b8}
+main{max-width:1000px;margin:auto;padding:20px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.big{font-size:24px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #334155;padding:8px;text-align:left;vertical-align:top}
+th{background:#334155}
+pre{background:#020617;padding:12px;overflow:auto;white-space:pre-wrap;border-radius:8px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+a{color:#38bdf8}
+.step h2{margin-top:0}
+.pass{color:#4ade80;font-weight:700}
+.note{color:#fbbf24}
+footer{padding:20px;color:#94a3b8;font-size:13px;max-width:1000px;margin:auto}
+</style>
+</head>
+<body>
+<header>
+<h1>BearSSL on QNX 8.0 — the codelab, step by step</h1>
+<p>Port BearSSL to QNX 8.0 with one build-configuration file, prove it with the upstream suites and a live mutual-TLS handshake, then prove it again against a second TLS implementation. Every number on this page links to the log it came from.</p>
+<p>Full text version: <a href="../CODELAB.md">CODELAB.md</a> · Repository: <a href="https://github.com/ryosuke2011/bearssl-qnx">ryosuke2011/bearssl-qnx</a> · Upstream: BearSSL <code>v0.6-39-g7bea48e</code></p>
+</header>
+<main>
+
+<div class="grid">
+  <div class="card"><strong>testcrypto (guest)</strong><br><span class="big">99/99 suites</span><br>0 failures, exit 0 — identical to host baseline</div>
+  <div class="card"><strong>testx509 (guest)</strong><br><span class="big">53/53 cases</span><br>the full corpus: 52 chain cases + name extraction</div>
+  <div class="card"><strong>Interop vs OpenSSL 3.0.13</strong><br><span class="big">25/25 mutual TLS</span><br>EC 20/20 + RSA 5/5; certless 0/3, rogue-CA 0/2 rejected</div>
+  <div class="card"><strong>Standard ports layout</strong><br><span class="big">2 arches built</span><br>x86_64 + aarch64 install via the build-files recipe</div>
+</div>
+
+<section class="card step">
+<h2>Step 0 — Definition of done (declared up front)</h2>
+<p>(1) <code>testcrypto</code> and <code>testx509</code> pass on the QNX guest with the same results as the host baseline, and (2) a <code>brssl</code> server on the QNX guest completes a mutual-TLS handshake with client certificates enforced — a client without a certificate must be rejected. Nothing else counts as "the port works". The 2026-12-14 extension adds (3): the same enforcement, in both directions, against OpenSSL on the host.</p>
+</section>
+
+<section class="card step">
+<h2>Step 1 — Install SDP 8.0 headless</h2>
+<pre>./qnxsoftwarecenter_clt -addLicenseKey &lt;KEY&gt;
+./qnxsoftwarecenter_clt -myqnx.user &lt;EMAIL&gt; -myqnx.password &lt;PW&gt; -activateLicenseKey &lt;KEY&gt;
+./qnxsoftwarecenter_clt ... -mirror
+./qnxsoftwarecenter_clt ... -mirrorBaseline com.qnx.qnx800/8.0.0.00141T202311271501L
+./qnxsoftwarecenter_clt ... -destination ~/qnx800 -installBaseline com.qnx.qnx800/8.0.0.00141T202311271501L</pre>
+<p>Traps, in order: a licence must be <em>activated</em> (<code>-activateLicenseKey</code>), not merely accepted; <code>-installBaseline</code> needs the mirror steps first; if <code>qcc</code> later says "You don't have a valid license", copy the licence file into <code>~/.qnx/license/licenses</code>. Checkpoint: cross-compiled hello world is a QNX ELF (interpreter <code>/usr/lib/ldqnx-64.so.2</code>).</p>
+</section>
+
+<section class="card step">
+<h2>Step 2 — Boot a QEMU guest; console first</h2>
+<pre>mkqnximage --type=qemu --arch=x86_64 --hostname=qnxbear --noprompt
+qemu-system-x86_64 -m 1G -smp 2 -cpu max \
+  -kernel output/ifs.bin \
+  -drive file=output/disk-qemu.vmdk,if=ide,id=drv0 \
+  -netdev user,id=net0,hostfwd=tcp::2222-:22 \
+  -device virtio-net-pci,netdev=net0 \
+  -display none -serial unix:/tmp/qnx-serial.sock,server,nowait -daemonize
+socat - UNIX-CONNECT:/tmp/qnx-serial.sock</pre>
+<p><span class="note">The trap everyone hits first:</span> on the stock image, <code>sshd</code> segfaults at startup. Do not burn a day on SSH — the serial console gives a root shell, and the guest's <code>curl</code> (host at <code>10.0.2.2</code>) moves files. The guest also has no <code>setsid</code>: detach long runs with <code>nohup ... &amp;</code>. Checkpoint: <code>uname -a</code> prints <code>QNX qnxbear 8.0.0 ... x86_64</code>.</p>
+</section>
+
+<section class="card step">
+<h2>Step 3 — Host baseline</h2>
+<pre>git clone https://www.bearssl.org/git/BearSSL
+cd BearSSL &amp;&amp; git checkout v0.6-39-g7bea48e
+make
+./build/testcrypto all     # 99 suites
+./build/testx509           # 53 cases</pre>
+<p>Measured baseline: testcrypto <span class="pass">99 suites, 0 failures, exit 0</span>; testx509 <span class="pass">53 OK, 0 failures, exit 0</span>. Logs: <a href="../logs/host-testcrypto.log">host-testcrypto.log</a>, <a href="../logs/host-testx509.log">host-testx509.log</a>. A target failure is only meaningful against this known-good line.</p>
+</section>
+
+<section class="card step">
+<h2>Step 4 — The port: one build-configuration file</h2>
+<pre>source ~/qnx800/qnxsdp-env.sh
+cp conf/QNX.mk BearSSL/conf/QNX.mk
+cd BearSSL &amp;&amp; rm -rf build &amp;&amp; make CONF=QNX</pre>
+<p><code>conf/QNX.mk</code> is upstream's <code>conf/Unix.mk</code> with exactly three changes, each with its own reason (full write-up in <a href="../PATCHES.md">PATCHES.md</a>):</p>
+<table>
+<tr><th>Change</th><th>Why</th></tr>
+<tr><td>Toolchain <code>ntox86_64-gcc</code>/<code>-ar</code>, <code>LDFLAGS = -lsocket</code></td><td>QNX keeps sockets in <code>libsocket</code>; the tools do not link without it</td></tr>
+<tr><td><code>-DBR_USE_UNIX_TIME=1</code></td><td>The X.509 validator's clock auto-detection keys on <code>__unix__</code>/<code>__linux__</code>/<code>_POSIX_*</code>; the QNX driver defines none of them. Without the flag, valid certificates die with <code>BR_ERR_X509_TIME_UNKNOWN</code></td></tr>
+<tr><td><code>-DBR_USE_URANDOM=1</code></td><td>The entropy seeder has the same detection gap; without it, seeding silently falls back to RDRAND only — boards without RDRAND get no seed source</td></tr>
+</table>
+<p><span class="note">Do not skip the <code>rm -rf build</code>:</span> BearSSL's Makefile does not track <code>CONF</code> switches, so building QNX in a tree that already has a host build reports "Nothing to be done" and leaves Linux binaries in place. Re-measured 2026-12-13; <code>build-qnx.sh</code> removes <code>build/</code> for exactly this reason.</p>
+</section>
+
+<section class="card step">
+<h2>Step 5 — Run the suites on the guest</h2>
+<pre>cd /data/bearssl/build
+./testcrypto all
+./testx509</pre>
+<p>Stage <code>build/</code> plus the sibling <code>test/</code> directory — testx509 reads its fixtures relative to that layout. Target results: testcrypto <span class="pass">99 suites, 0 failures</span>; testx509 <span class="pass">53 OK, 0 failures, exit 0</span> — identical to the host baseline, including the internal stack accounting (data 17, return 27). Corpus accounting (re-checked 2026-12-14): <code>test/x509/alltests.txt</code> defines 52 <code>[chain]</code> cases and testx509 adds its built-in Name extraction case — 52 + 1 = 53, the whole corpus at this revision, not a subset. Logs: <a href="../logs/qnx-testcrypto.log">qnx-testcrypto.log</a>, <a href="../logs/qnx-testx509-2026-12-14.log">qnx-testx509-2026-12-14.log</a>.</p>
+</section>
+
+<section class="card step">
+<h2>Step 6 — Mutual TLS on the guest</h2>
+<pre>brssl server -p 8443 -cert server-chain.pem -key server-key.pem -CA ca.pem &amp;
+echo 'hello over mutual TLS' | brssl client localhost:8443 \
+    -CA ca.pem -cert client-chain.pem -key client-key.pem
+brssl client localhost:8443 -CA ca.pem    # no certificate — must fail</pre>
+<p>Measured: handshake completes — TLS 1.2, <code>ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256</code>; the certless client is rejected with <code>BR_ERR_NO_CLIENT_AUTH</code>. Before the Step 4 time fix, this step failed with <code>BR_ERR_X509_TIME_UNKNOWN</code> on valid certificates with a correct guest clock — the single most misleading failure in the port. Log: <a href="../logs/qnx-mtls-demo2.log">qnx-mtls-demo2.log</a>.</p>
+</section>
+
+<section class="card step">
+<h2>Step 7 — Widen the proof: TLS matrix and negative tests</h2>
+<p>18 pinned handshakes (15 cipher suites across ECDHE-ECDSA, ECDHE-RSA and RSA key exchange, plus TLS 1.0 / 1.1 / 1.2): <span class="pass">18/18</span>. Seven negative and A/B cases — rogue-CA client and server certs, expired cert, wrong host name, enforcement on/off, and a build with only <code>BR_USE_UNIX_TIME</code> removed failing the identical handshake: <span class="pass">7/7</span> behaved as required. Logs: <a href="../logs/qnx-tls-matrix-2026-12-13.log">qnx-tls-matrix-2026-12-13.log</a>, <a href="../logs/qnx-negative-tests-2026-12-13.log">qnx-negative-tests-2026-12-13.log</a>.</p>
+</section>
+
+<section class="card step">
+<h2>Step 8 — Performance, measured on the guest</h2>
+<table>
+<tr><th>Measurement</th><th>QNX 8.0 guest (QEMU)</th><th>Host (native Linux)</th></tr>
+<tr><td>Full handshake, ECDHE-ECDSA-AES128-GCM</td><td>81.7 ms median</td><td>43.9 ms median</td></tr>
+<tr><td>Full handshake, ECDHE-RSA-AES128-GCM</td><td>102.2 ms median</td><td>45.9 ms median</td></tr>
+<tr><td>Resumed handshake (ECDSA / RSA)</td><td>51.1 / 51.5 ms, 100/100 resumed</td><td>0.19 / 0.19 ms, 100/100 resumed</td></tr>
+<tr><td>Bulk throughput, AES-128-GCM</td><td>13.2 / 12.5 MiB/s</td><td>1168 / 1122 MiB/s</td></tr>
+</table>
+<p>Guest numbers are QEMU TCG emulation measurements (no KVM, user-mode networking), not a claim about real QNX hardware. What they show on the target itself: session resumption works end to end (100/100, verified by session ID) and removes the asymmetric-crypto part of the handshake. Chart: <a href="../logs/perf-comparison-2026-12-13.png">perf-comparison-2026-12-13.png</a>; raw logs: <a href="../logs/qnx-perf-2026-12-13.log">qnx-perf</a>, <a href="../logs/host-perf-2026-12-13.log">host-perf</a>.</p>
+</section>
+
+<section class="card step">
+<h2>Step 9 — Interoperate with a second implementation (2026-12-14)</h2>
+<p>Everything above is BearSSL talking to BearSSL. This step points the QNX build at OpenSSL 3.0.13 on the host, both directions, with client certificates enforced by the verifying side. Certificates: the <code>demo/matrix/</code> set plus two host server certs from the same CA. Script: <a href="../demo/run-interop-tests.sh">demo/run-interop-tests.sh</a>; full report: <a href="../INTEROP-2026-12-14.md">INTEROP-2026-12-14.md</a>.</p>
+<table>
+<tr><th>Case</th><th>Guest (brssl on QNX)</th><th>Host (enforcing server)</th></tr>
+<tr><td>EC client cert ×20</td><td><span class="pass">20/20</span></td><td>20 ACCEPT, peer CN qnx-client</td></tr>
+<tr><td>RSA client cert ×5</td><td><span class="pass">5/5</span></td><td>5 ACCEPT, peer CN qnx-client-rsa</td></tr>
+<tr><td>No client cert ×3</td><td>0/3 — rejected</td><td>3 REJECT (no certificate returned)</td></tr>
+<tr><td>Rogue-CA client cert ×2</td><td>0/2 — rejected</td><td>2 REJECT (certificate verify failed)</td></tr>
+<tr><td>Reverse: s_client → brssl server</td><td colspan="2"><span class="pass">4 completed mutual-TLS connections</span> (handshake + data + clean close) across 5 one-shot launches; every launch then exited on <code>accept(): Resource temporarily unavailable</code> — the upstream tool's server loop, reported as observed</td></tr>
+</table>
+<p>Three diagnoses came out of this step, each traced to evidence: (1) connecting by IP literal fails with <code>BR_ERR_X509_BAD_SERVER_NAME</code> even with a matching IP SAN — the minimal validator matches dNSName SANs only (<code>src/x509/x509_minimal.c</code>), so the test connects by DNS name; (2) <code>openssl s_server -Verify</code> prints verify errors but completes handshakes anyway, so the enforcing server is a Python <code>ssl</code> context with <code>CERT_REQUIRED</code>; (3) a server that closes TCP without <code>close_notify</code> makes <code>brssl</code> exit 1 after a fully successful exchange — BearSSL is right to refuse a truncated stream. Logs: <a href="../logs/qnx-interop-2026-12-14.log">guest</a>, <a href="../logs/host-interop-server-2026-12-14.log">server</a>, <a href="../logs/qnx-brssl-server-interop-2026-12-14.log">reverse</a>.</p>
+</section>
+
+<section class="card step">
+<h2>Step 10 — Package it the way the maintainers asked</h2>
+<p>PR <a href="https://github.com/qnx-ports/build-files/pull/371">qnx-ports/build-files #371</a> was reviewed on 2026-12-11: the tests were called convincing, and the recipe was asked to follow the standard build-files layout (<code>Makefile</code> + <code>common.mk</code> + <code>nto-x86_64-o/</code> / <code>nto-aarch64-le/</code> variant directories, installing into <code>INSTALL_ROOT_nto</code>, with a workflow under <code>.github/workflows/</code>). That layout is prepared in <a href="../ports-recipe/">ports-recipe/</a> and build-tested end to end: one <code>make install</code> builds and stages <strong>both</strong> variants — the staged <code>brssl</code> binaries are QNX ELFs for x86-64 and ARM aarch64 (interpreter <code>/usr/lib/ldqnx-64.so.2</code>). x86_64 is runtime-verified (Steps 5–9); aarch64 remains build-verified only, because the free SDP ships no aarch64 board startup. Build log: <a href="../logs/recipe-build-2026-12-14.log">recipe-build-2026-12-14.log</a>.</p>
+</section>
+
+</main>
+<footer>
+<p>Reproduction record: the whole codelab was re-executed from a fresh clone on 2026-12-13 (host baseline, QNX build, full guest pass) and the interop step was added on 2026-12-14. This page is static; it will be published via GitHub Pages with the next push, and its links are repository-relative so they resolve both on GitHub and on Pages. Guest measurements are QEMU/TCG emulation unless stated otherwise. BearSSL is MIT-licensed by its author; this project's own material is MIT (see LICENSE).</p>
+</footer>
+</body>
+</html>

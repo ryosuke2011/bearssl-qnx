@@ -176,6 +176,41 @@ in the emulated stack, not cryptography: a resumed handshake has
 almost no crypto left, and the same measurement costs 0.19 ms
 natively. No performance figure is claimed for real QNX hardware.
 
+## Interoperability and packaging (2026-12-14)
+
+Two extensions, both measured, full write-up in
+`INTEROP-2026-12-14.md`:
+
+- **Cross-implementation interop.** Until now every TLS proof here was
+  BearSSL talking to BearSSL. On 2026-12-14 the QNX build was measured
+  against OpenSSL 3.0.13 on the host, in both directions, with client
+  certificates enforced by the verifying side: `brssl` client (guest)
+  → enforcing server (host) **EC 20/20, RSA 5/5**; certless clients
+  **0/3** and rogue-CA clients **0/2**, both rejected server-side.
+  Reverse direction (OpenSSL `s_client` → `brssl` server on the
+  guest): **4 completed mutual-TLS connections** across five one-shot
+  server launches; every launch then exited on
+  `accept(): Resource temporarily unavailable`, a property of the
+  upstream `brssl` tool's server loop on this guest, reported as
+  observed. The run also produced three source-level diagnoses,
+  including: the minimal validator matches dNSName SANs only, so
+  IP-literal connections fail with `BR_ERR_X509_BAD_SERVER_NAME` even
+  with a matching IP SAN in the certificate.
+- **The standard qnx-ports layout, as requested in review.** PR #371
+  was reviewed on 2026-12-11 (still open, not merged): the test
+  results were called convincing, and the recipe was asked to follow
+  the build-files layout. That layout is prepared in `ports-recipe/`
+  (`Makefile` + `common.mk` + `nto-x86_64-o/` / `nto-aarch64-le/`,
+  installing into `INSTALL_ROOT_nto`, workflow included) and was
+  build-tested end to end — one `make install` stages both variants
+  as QNX ELFs (`logs/recipe-build-2026-12-14.log`). It is ready to
+  update PR #371; the PR itself has not been modified by this work.
+- **The codelab as a browsable page.** `codelab/index.html` walks the
+  whole port in ten steps — build, suites, mutual TLS, matrix,
+  performance, interop, packaging — with every number linked to its
+  log. It is written for GitHub Pages and will go live with the next
+  push.
+
 ## Repository layout
 
 - `conf/QNX.mk` — the port itself (the only file added to upstream)
@@ -187,7 +222,16 @@ natively. No performance figure is claimed for real QNX hardware.
   `gen-matrix-certs.sh` / `run-tls-matrix.sh` / `run-negative-tests.sh`
   generate and run the extended TLS matrix and negative-test set;
   `bench-tls.c` / `run-bench.sh` are the TLS performance benchmark
-  behind the Performance section above
+  behind the Performance section above; `run-interop-tests.sh` /
+  `interop-server.py` are the guest script and the enforcing host
+  server for the OpenSSL interop run
+- `INTEROP-2026-12-14.md` — the cross-implementation interop report
+  (both directions, negative cases, and the three diagnoses)
+- `ports-recipe/` — the standard qnx-ports build-files layout for
+  this port (see the packaging note above), build-tested for both
+  architectures
+- `codelab/` — the codelab as a static, step-by-step web page
+  (`index.html`), every number linked to its log
 - `forge-report/` — an independent QNX Forge verification report for
   this port (build → boot → deploy → test in the guest, 4/4 PASS)
 - `logs/` — build and test logs, host and target
